@@ -9,8 +9,15 @@ export default defineConfig({
     alias: {
       vue: 'vue/dist/vue.esm-bundler.js'
     }
-  }
-  // server: {
-  //     host: '0.0.0.0'
-  // }
+  },
+   server: {
+       host: '0.0.0.0',
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5300',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+   }
 })
